@@ -8,6 +8,12 @@ struct Contact {
 	int age;
 };
 
+ostream& operator<<(ostream& os, const Contact& c) {
+	os << c.name << "\t" << c.age << "\t" << c.phone;
+	return os;
+}
+
+
 class AddressBook {
 private:
 	Contact contacts[100];
@@ -15,6 +21,7 @@ private:
 public:
 	bool add(const string& name, const string& phone, int age) {
 		if (size == 100) {
+			cout << "满了" << endl;
 			return false;
 		}
 		contacts[size].name = name;
@@ -27,7 +34,7 @@ public:
 	void showAll() const {
 		cout << "一共" << size << "条" << endl;
 		for (int i = 0; i < size; i++) {
-			cout << contacts[i].name << "\n" << contacts[i].age << "\n" << contacts[i].phone << endl;
+			cout << contacts[i] << endl;
 		}
 	}
 	int findByName(const string& name) const {
@@ -53,49 +60,100 @@ public:
 	bool removeByName(const string& name) {
 		int idx = findByName(name);
 		if (idx == -1) {
+			cout << "没找到" << endl;
 			return false;
 		}
 		for (int i = idx; i < size - 1; i++) {
 			contacts[i] = contacts[i + 1];
 		}
 		size--;
+		cout << "删除成功！" << endl;
 		return true;
+	}
+
+	void printOne(int idx) {
+		cout << contacts[idx] << endl;
 	}
 };
 
 
 
 int main() {
-	cout << boolalpha;
 	AddressBook ab;
+	int choie = -1;
+	while (choie!=0)
+	{
+		cout << "==============================" << "\n"
+			<< "=========1.添加联系人=========" << "\n"
+			<< "=======2.展示所有联系人=======" << "\n"
+			<< "=========3.查找联系人=========" << "\n"
+			<< "=========4.修改联系人=========" << "\n"
+			<< "=========5.删除联系人=========" << "\n"
+			<< "============0.退出============" << endl;
 
-	// 1 加
-	ab.add("张三", "13800000000", 20);
-	ab.add("李四", "13900000000", 21);
-	ab.add("王五", "13700000000", 22);
-	ab.showAll();
+		cout << "输入数字" << endl;
+		cin >> choie;
 
-	// 2 查
-	cout << "\n[查] 张三 -> " << ab.findByName("张三") << endl;   // 0
-	cout << "[查] 王五 -> " << ab.findByName("王五") << endl;     // 2
-	cout << "[查] 赵六 -> " << ab.findByName("赵六") << endl;     // -1
+		switch (choie)
+		{
+		case 1:
+		{
+			string n, p;
+			int a;
+			cout << "名字："; cin >> n;
+			cout << "号码："; cin >> p;
+			cout << "年龄："; cin >> a;
+			ab.add(n, p, a);
+			break;
+		}
+		case 2:
+		{
+			ab.showAll();
+			break;
+		}
+		case 3:
+		{
+			string n;
+			cout << "输入名字" << endl; 
+			cin >> n;;
 
-	// 3 改
-	cout << "\n[改] 张三 -> " << ab.updateByName("张三", "13600000000", 25) << endl; // true
-	cout << "[改] 赵六 -> " << ab.updateByName("赵六", "1", 1) << endl;              // false
-	ab.showAll();
+			int idx = ab.findByName(n);
+			if (idx == -1) {
+				cout << "没找到" << endl;
+			}
+			else {
+				ab.printOne(idx);
+			}
 
-	// 4 删中间的一个
-	cout << "\n[删] 李四 -> " << ab.removeByName("李四") << endl;  // true
-	ab.showAll();                                                  // 应剩张三、王五
+			break;
+		}
+		case 4:
+		{
+			string n, p;
+			int a;
+			cout << "输入要修改的名字" << endl;
+			cin >> n;
+			cout << "输入新号码和新年龄" << endl;
+			cin >> p >> a;
 
-	// 5 重复删同一个
-	cout << "[删] 李四再删 -> " << ab.removeByName("李四") << endl; // false
+			if (!ab.updateByName(n, p, a)) {
+				cout << "没找到该联系人" << endl;
+			}
+			break;
+		}
+		case 5:
+		{
+			string n;
+			cout << "输入要删除的名字" << endl;
+			cin >> n;
+			ab.removeByName(n);
+			break;
+		}
 
-	// 6 删空 + 空表删除
-	ab.removeByName("张三");
-	ab.removeByName("王五");
-	cout << "\n[空表]" << endl;
-	ab.showAll();                                                      // 一共0条
-	cout << "[空表] 删张三 -> " << ab.removeByName("张三") << endl;      // false
+		default: {
+			cout << "无效 重新输入" << endl;
+		}
+			break;
+		}
+	}
 }
