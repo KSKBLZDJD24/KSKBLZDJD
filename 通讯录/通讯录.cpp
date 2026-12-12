@@ -16,9 +16,34 @@ ostream& operator<<(ostream& os, const Contact& c) {
 
 class AddressBook {
 private:
-	Contact contacts[100];
+	Contact* contacts;
 	int size = 0;
 public:
+	AddressBook() {
+		contacts = new Contact[100];
+		size = 0;
+	}
+
+	AddressBook(const AddressBook& other) {
+		size = other.size;
+		contacts = new Contact[100];
+		for (int i = 0; i < size; i++) {
+			contacts[i] = other.contacts[i];
+		}
+	}
+
+	AddressBook& operator=(const AddressBook& other) {
+		if (this == &other) {
+			return *this;
+		}
+		delete[] contacts;
+		size = other.size;
+		contacts = new Contact[100];
+		for (int i = 0; i < size; i++) {
+			contacts[i] = other.contacts[i];
+		}
+		return *this;
+	}
 	bool add(const string& name, const string& phone, int age) {
 		if (size == 100) {
 			cout << "满了" << endl;
@@ -73,6 +98,11 @@ public:
 
 	void printOne(int idx) {
 		cout << contacts[idx] << endl;
+	}
+
+	~AddressBook() {
+		delete[] contacts;
+		contacts = nullptr;
 	}
 };
 
@@ -149,11 +179,34 @@ int main() {
 			ab.removeByName(n);
 			break;
 		}
-
+		case 0:
+		{
+			cout << "退出成功" << endl;
+			return 0;
+		}
 		default: {
 			cout << "无效 重新输入" << endl;
 		}
 			break;
 		}
 	}
+	//AddressBook a;
+	//a.add("张三", "13800000000", 20);
+
+	//AddressBook b = a;
+
+	//cout << "拷贝完成" << endl;
+
+	//b.add("李四", "13900000000", 22);
+	//cout << "--- b ---" << endl;  b.showAll();
+	//cout << "--- a ---" << endl;  a.showAll();
+
+	//AddressBook c;
+	//c = a;
+	//cout << "--- c ---" << endl;  c.showAll();
+
+	//c = c;
+	//cout << "--- 自赋值后 ---" << endl;  c.showAll();
+
+	return 0;
 }
