@@ -1,4 +1,5 @@
 @echo off
+chcp 936 >nul
 call "D:\vs2\VC\Auxiliary\Build\vcvars64.bat" >nul
 cl /EHsc /std:c++17 ͨѶ¼.cpp /Fe:ͨѶ¼.exe
 if errorlevel 1 (
