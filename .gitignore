@@ -17,3 +17,6 @@ Release/
 *.exe
 *.log
 *.bak
+
+# 运行时数据
+contacts.txt

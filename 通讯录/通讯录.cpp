@@ -1,5 +1,6 @@
-ï»¿#include<iostream>
+#include<iostream>
 #include<string>
+#include<fstream>
 using namespace std;
 
 struct Contact {
@@ -46,7 +47,7 @@ public:
 	}
 	bool add(const string& name, const string& phone, int age) {
 		if (size == 100) {
-			cout << "æ»¡äº†" << endl;
+			cout << "ÂúÁË" << endl;
 			return false;
 		}
 		contacts[size].name = name;
@@ -57,7 +58,7 @@ public:
 	}
 
 	void showAll() const {
-		cout << "ä¸€å…±" << size << "æ¡" << endl;
+		cout << "Ò»¹²" << size << "Ìõ" << endl;
 		for (int i = 0; i < size; i++) {
 			cout << contacts[i] << endl;
 		}
@@ -85,19 +86,45 @@ public:
 	bool removeByName(const string& name) {
 		int idx = findByName(name);
 		if (idx == -1) {
-			cout << "æ²¡æ‰¾åˆ°" << endl;
+			cout << "Ã»ÕÒµ½" << endl;
 			return false;
 		}
 		for (int i = idx; i < size - 1; i++) {
 			contacts[i] = contacts[i + 1];
 		}
 		size--;
-		cout << "åˆ é™¤æˆåŠŸï¼" << endl;
+		cout << "É¾³ý³É¹¦£¡" << endl;
 		return true;
 	}
 
 	void printOne(int idx) {
 		cout << contacts[idx] << endl;
+	}
+
+	void save() {
+		ofstream ofs("contacts.txt");
+		if (!ofs.is_open()) {
+			cout << "±£´æÊ§°Ü:ÎÄ¼þ´ò²»¿ª" << endl;
+			return;
+		}
+		for (int i = 0; i < size; i++) {
+			ofs << contacts[i].name << " " << contacts[i].phone << " " << contacts[i].age << endl;
+		}
+		ofs.close();
+		cout << "ÒÑ±£´æ" << size << "Ìõ" << endl;
+	}
+
+	void load() {
+		ifstream ifs("contacts.txt");
+		if (!ifs.is_open()) {
+			return;
+		}
+		string name, phone;
+		int age;
+		while (ifs >> name >> phone >> age) {
+			add(name, phone, age);
+		}
+		ifs.close();
 	}
 
 	~AddressBook() {
@@ -110,18 +137,20 @@ public:
 
 int main() {
 	AddressBook ab;
+	ab.load();
 	int choie = -1;
 	while (choie!=0)
 	{
 		cout << "==============================" << "\n"
-			<< "=========1.æ·»åŠ è”ç³»äºº=========" << "\n"
-			<< "=======2.å±•ç¤ºæ‰€æœ‰è”ç³»äºº=======" << "\n"
-			<< "=========3.æŸ¥æ‰¾è”ç³»äºº=========" << "\n"
-			<< "=========4.ä¿®æ”¹è”ç³»äºº=========" << "\n"
-			<< "=========5.åˆ é™¤è”ç³»äºº=========" << "\n"
-			<< "============0.é€€å‡º============" << endl;
+			<< "=========1.Ìí¼ÓÁªÏµÈË=========" << "\n"
+			<< "=======2.Õ¹Ê¾ËùÓÐÁªÏµÈË=======" << "\n"
+			<< "=========3.²éÕÒÁªÏµÈË=========" << "\n"
+			<< "=========4.ÐÞ¸ÄÁªÏµÈË=========" << "\n"
+			<< "=========5.É¾³ýÁªÏµÈË=========" << "\n"
+			<< "=========6.±£´æÁªÏµÈË=========" << "\n"
+			<< "============0.ÍË³ö============" << endl;
 
-		cout << "è¾“å…¥æ•°å­—" << endl;
+		cout << "ÊäÈëÊý×Ö" << endl;
 		cin >> choie;
 
 		switch (choie)
@@ -130,9 +159,9 @@ int main() {
 		{
 			string n, p;
 			int a;
-			cout << "åå­—ï¼š"; cin >> n;
-			cout << "å·ç ï¼š"; cin >> p;
-			cout << "å¹´é¾„ï¼š"; cin >> a;
+			cout << "Ãû×Ö£º"; cin >> n;
+			cout << "ºÅÂë£º"; cin >> p;
+			cout << "ÄêÁä£º"; cin >> a;
 			ab.add(n, p, a);
 			break;
 		}
@@ -144,12 +173,12 @@ int main() {
 		case 3:
 		{
 			string n;
-			cout << "è¾“å…¥åå­—" << endl; 
+			cout << "ÊäÈëÃû×Ö" << endl; 
 			cin >> n;;
 
 			int idx = ab.findByName(n);
 			if (idx == -1) {
-				cout << "æ²¡æ‰¾åˆ°" << endl;
+				cout << "Ã»ÕÒµ½" << endl;
 			}
 			else {
 				ab.printOne(idx);
@@ -161,43 +190,51 @@ int main() {
 		{
 			string n, p;
 			int a;
-			cout << "è¾“å…¥è¦ä¿®æ”¹çš„åå­—" << endl;
+			cout << "ÊäÈëÒªÐÞ¸ÄµÄÃû×Ö" << endl;
 			cin >> n;
-			cout << "è¾“å…¥æ–°å·ç å’Œæ–°å¹´é¾„" << endl;
+			cout << "ÊäÈëÐÂºÅÂëºÍÐÂÄêÁä" << endl;
 			cin >> p >> a;
 
 			if (!ab.updateByName(n, p, a)) {
-				cout << "æ²¡æ‰¾åˆ°è¯¥è”ç³»äºº" << endl;
+				cout << "Ã»ÕÒµ½¸ÃÁªÏµÈË" << endl;
 			}
 			break;
 		}
 		case 5:
 		{
 			string n;
-			cout << "è¾“å…¥è¦åˆ é™¤çš„åå­—" << endl;
+			cout << "ÊäÈëÒªÉ¾³ýµÄÃû×Ö" << endl;
 			cin >> n;
 			ab.removeByName(n);
 			break;
 		}
+		case 6:
+		{
+			ab.save();
+			break;
+		}
 		case 0:
 		{
-			cout << "é€€å‡ºæˆåŠŸ" << endl;
+			ab.save();
+			cout << "ÍË³ö³É¹¦" << endl;
 			return 0;
 		}
 		default: {
-			cout << "æ— æ•ˆ é‡æ–°è¾“å…¥" << endl;
+			cout << "ÎÞÐ§ ÖØÐÂÊäÈë" << endl;
 		}
 			break;
 		}
 	}
+	//¼ìÑé
+	
 	//AddressBook a;
-	//a.add("å¼ ä¸‰", "13800000000", 20);
+	//a.add("ÕÅÈý", "13800000000", 20);
 
 	//AddressBook b = a;
 
-	//cout << "æ‹·è´å®Œæˆ" << endl;
+	//cout << "¿½±´Íê³É" << endl;
 
-	//b.add("æŽå››", "13900000000", 22);
+	//b.add("ÀîËÄ", "13900000000", 22);
 	//cout << "--- b ---" << endl;  b.showAll();
 	//cout << "--- a ---" << endl;  a.showAll();
 
@@ -206,7 +243,7 @@ int main() {
 	//cout << "--- c ---" << endl;  c.showAll();
 
 	//c = c;
-	//cout << "--- è‡ªèµ‹å€¼åŽ ---" << endl;  c.showAll();
+	//cout << "--- ×Ô¸³Öµºó ---" << endl;  c.showAll();
 
 	return 0;
 }
